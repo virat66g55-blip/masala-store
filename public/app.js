@@ -7,12 +7,12 @@ const STORAGE_USER_KEY = 'masala_user_v1';
 const STORAGE_COUPON_KEY = 'masala_coupon_v1';
 
 const CATEGORIES = [
-  { key: 'All', label: 'All Spices' },
-  { key: 'Powdered', label: 'Powdered' },
-  { key: 'Whole', label: 'Whole Spices' },
-  { key: 'Salt', label: 'Namak & Salt' },
-  { key: 'Blends', label: 'Blends' },
-  { key: 'Combos', label: 'Combos' }
+  { key: 'All', label: 'All Spices', short: 'All', img: '/images/hero.jpg' },
+  { key: 'Powdered', label: 'Powdered', short: 'Powders', img: '/images/mirch.jpg' },
+  { key: 'Whole', label: 'Whole', short: 'Whole', img: '/images/garam.jpg' },
+  { key: 'Salt', label: 'Salt', short: 'Namak', img: '/images/namak.jpg' },
+  { key: 'Blends', label: 'Blends', short: 'Blends', img: '/images/dhaniya.jpg' },
+  { key: 'Combos', label: 'Combos', short: 'Combos', img: '/images/haldi.jpg' }
 ];
 
 let state = {
@@ -192,7 +192,7 @@ function syncRoute() {
 }
 
 function closeAllDialogs() {
-  ['cart-drawer', 'auth-modal', 'razorpay-modal', 'product-modal'].forEach((id) => {
+  ['search-overlay', 'cart-drawer', 'auth-modal', 'razorpay-modal', 'product-modal'].forEach((id) => {
     const d = document.getElementById(id);
     if (d && d.open) d.close();
   });
@@ -245,9 +245,9 @@ function updateMobileNavActive(activeTab) {
     const el = document.getElementById(`mnav-${tab}`);
     if (!el) return;
     if (tab === activeTab) {
-      el.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl bg-amber-100/70 text-[#c2410c] relative';
+      el.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full bg-amber-400 text-[#2b1005] shadow relative';
     } else {
-      el.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#4b6465] relative';
+      el.className = 'flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-full text-teal-100/80 hover:bg-white/10 relative';
     }
   });
 }
@@ -411,37 +411,47 @@ function applySiteSettingsToStore() {
   document.getElementById('hero-subtitle-text').textContent = s.heroSubtitle;
 
   const stripEl = document.getElementById('offer-strip-text');
-  stripEl.innerHTML = `<span class="bg-amber-300 text-[#451a03] font-extrabold px-2 py-0.5 rounded-full text-[10px] tracking-wide">FESTIVE OFFER</span><span>${escapeHtml(s.offerText).replace(escapeHtml(s.offerCode), `<strong>${escapeHtml(s.offerCode)}</strong>`)}</span>`;
+  stripEl.innerHTML = escapeHtml(s.offerText).replace(
+    escapeHtml(s.offerCode),
+    `<strong>${escapeHtml(s.offerCode)}</strong>`
+  );
 
   document.getElementById('offer-strip').classList.toggle('hidden', !s.showOfferStrip);
   updateUserHeader();
 }
 
 function renderCategoryNavs() {
-  // 1. Mobile swipeable pills
-  const mobilePills = document.getElementById('category-pills');
-  if (mobilePills) {
-    mobilePills.innerHTML = CATEGORIES.map((c) => {
+  // 1. Mobile unique story-style visual thumbnails
+  const storyCats = document.getElementById('mobile-story-cats');
+  if (storyCats) {
+    storyCats.innerHTML = CATEGORIES.map((c) => {
       const active = state.activeCategory === c.key;
-      return `<button type="button" onclick="selectCategory('${c.key}')" class="px-3.5 py-2 rounded-2xl text-xs font-bold transition whitespace-nowrap shadow-sm ${
-        active
-          ? 'brand-cta-gradient text-white'
-          : 'glass-panel text-[#102a2b] hover:bg-white'
-      }">${c.label}</button>`;
+      return `<button type="button" onclick="selectCategory('${c.key}')" class="flex flex-col items-center gap-1.5 shrink-0 w-[64px] group">
+        <div class="w-[56px] h-[56px] rounded-2xl p-[2.5px] transition ${
+          active
+            ? 'brand-cta-gradient shadow-md scale-105'
+            : 'bg-white/90 border border-teal-900/10'
+        }">
+          <img src="${c.img}" alt="${c.label}" class="w-full h-full object-cover rounded-[13px] bg-[#F7F3EC]" />
+        </div>
+        <span class="text-[10.5px] leading-tight text-center ${
+          active ? 'font-extrabold text-[#c2410c]' : 'font-semibold text-[#0f2c2d]'
+        }">${c.short}</span>
+      </button>`;
     }).join('');
   }
 
-  // 2. Desktop top sub-nav bar
+  // 2. Desktop floating center pill bar (clean, compact — never squishes!)
   const desktopNav = document.getElementById('desktop-nav-cats');
   if (desktopNav) {
     desktopNav.innerHTML = CATEGORIES.map((c) => {
       const active = state.activeCategory === c.key && state.storeView === 'home';
-      return `<button type="button" onclick="selectCategoryAndScroll('${c.key}')" class="px-3.5 py-1.5 rounded-xl font-bold transition ${
+      return `<button type="button" onclick="selectCategoryAndScroll('${c.key}')" class="px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition ${
         active
-          ? 'bg-amber-300 text-[#2c1104] shadow'
-          : 'text-teal-50 hover:bg-white/15'
-      }">${c.label}</button>`;
-    }).join('') + `<button type="button" onclick="navigateTo('/orders')" class="px-3.5 py-1.5 rounded-xl font-bold transition text-emerald-200 hover:bg-white/15">Track Orders</button>`;
+          ? 'brand-cta-gradient text-white shadow'
+          : 'text-[#0f3d3e] hover:bg-white/90'
+      }">${c.key === 'All' ? 'All' : c.short}</button>`;
+    }).join('');
   }
 
   // 3. Desktop sidebar category list with item counts
@@ -455,7 +465,7 @@ function renderCategoryNavs() {
       return `<button type="button" onclick="selectCategory('${c.key}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${
         active
           ? 'brand-cta-gradient text-white shadow'
-          : 'text-[#102a2b] hover:bg-teal-50'
+          : 'text-[#0f2c2d] hover:bg-teal-50'
       }">
         <span>${c.label}</span>
         <span class="px-2 py-0.5 rounded-full text-[10px] ${
@@ -464,6 +474,101 @@ function renderCategoryNavs() {
       </button>`;
     }).join('');
   }
+}
+
+// =========================================================================
+// INSTANT SEARCH OVERLAY (ZERO CRAMPED HEADER INPUTS)
+// =========================================================================
+function openSearchOverlay() {
+  const modal = document.getElementById('search-overlay');
+  if (!modal) return;
+  if (!modal.open) modal.showModal();
+  renderLiveSearchResults();
+  const input = document.getElementById('search-input');
+  if (input) setTimeout(() => input.focus(), 40);
+  refreshIcons();
+}
+
+function closeSearchOverlay() {
+  const modal = document.getElementById('search-overlay');
+  if (modal && modal.open) modal.close();
+}
+
+function handleSearchInput() {
+  renderLiveSearchResults();
+  syncSearchChip();
+  renderProducts();
+}
+
+function quickSearchTerm(term) {
+  const input = document.getElementById('search-input');
+  if (input) input.value = term;
+  syncSearchChip();
+  renderLiveSearchResults();
+  renderProducts();
+}
+
+function applySearchFromOverlay() {
+  closeSearchOverlay();
+  syncSearchChip();
+  handleStoreFilter(true);
+  document.getElementById('products-section')?.scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearSearchQuery() {
+  const input = document.getElementById('search-input');
+  if (input) input.value = '';
+  syncSearchChip();
+  renderLiveSearchResults();
+  renderProducts();
+}
+
+function syncSearchChip() {
+  const q = (document.getElementById('search-input')?.value || '').trim();
+  const chip = document.getElementById('active-query-chip');
+  const txt = document.getElementById('active-query-text');
+  const preview = document.getElementById('mobile-search-preview');
+  if (chip && txt) {
+    chip.classList.toggle('hidden', !q);
+    txt.textContent = `“${q}”`;
+  }
+  if (preview) {
+    preview.textContent = q ? `Searching: ${q}` : 'Search Kashmiri Mirch, Haldi, Garam Masala...';
+  }
+}
+
+function renderLiveSearchResults() {
+  const container = document.getElementById('search-live-results');
+  if (!container) return;
+  const q = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+  const matches = state.products.filter((p) => {
+    if (!q) return true;
+    return (
+      p.name.toLowerCase().includes(q) ||
+      p.hindi.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    );
+  }).slice(0, 5);
+
+  if (matches.length === 0) {
+    container.innerHTML = `<div class="text-xs text-[#4a6364] py-4 text-center">No spices found for “${escapeHtml(q)}”.</div>`;
+    return;
+  }
+
+  container.innerHTML = matches.map((p) => {
+    const oos = isProductOOS(p);
+    return `<button type="button" onclick="closeSearchOverlay(); openProductModal(${p.id});" class="w-full flex items-center gap-3 p-2 rounded-2xl hover:bg-teal-50/80 transition text-left">
+      <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" class="w-11 h-11 rounded-xl object-cover bg-[#F7F3EC] shrink-0" />
+      <div class="flex-1 min-w-0">
+        <div class="text-xs font-bold text-[#0f2c2d] truncate">${escapeHtml(p.name)}</div>
+        <div class="text-[11px] text-[#4a6364] truncate">${escapeHtml(p.category)} • ${escapeHtml(p.pack)}</div>
+      </div>
+      <div class="text-right shrink-0">
+        <div class="text-xs font-extrabold text-[#0f3d3e]">₹${p.price}</div>
+        <div class="text-[10px] font-bold ${oos ? 'text-rose-600' : 'text-emerald-700'}">${oos ? 'Sold Out' : 'In Stock'}</div>
+      </div>
+    </button>`;
+  }).join('');
 }
 
 function selectCategory(cat) {
@@ -502,7 +607,9 @@ function setWishlistOnly(checked) {
 
 function syncWishlistCheckboxes() {
   const btn = document.getElementById('btn-wishlist-nav');
-  if (btn) btn.classList.toggle('bg-rose-500/30', state.wishlistOnly);
+  if (btn) btn.classList.toggle('bg-rose-100', state.wishlistOnly);
+  if (btn) btn.classList.toggle('ring-2', state.wishlistOnly);
+  if (btn) btn.classList.toggle('ring-rose-300', state.wishlistOnly);
   const cb = document.getElementById('wishlist-only-checkbox');
   if (cb) cb.checked = state.wishlistOnly;
 }
@@ -651,6 +758,7 @@ function resetFilters() {
   state.sortBy = 'featured';
   document.getElementById('search-input').value = '';
   document.getElementById('search-category').value = 'All';
+  syncSearchChip();
   syncOosFilter(false);
   syncSortFilter('featured');
   syncWishlistCheckboxes();
@@ -1140,10 +1248,11 @@ async function saveAddressAndContinue() {
 
 function updateUserHeader() {
   if (!state.user) return;
-  document.getElementById('header-user-greet').textContent = `Hi, ${state.user.name.split(' ')[0]}`;
-  document.getElementById('header-user-label').textContent = `+91 ${state.user.mobile}`;
+  const userLabel = document.getElementById('header-user-label');
+  if (userLabel) userLabel.textContent = state.user.name.split(' ')[0];
   if (state.user.city) {
-    document.getElementById('header-location-text').textContent = `${state.user.city}, ${state.user.pin}`;
+    const locText = document.getElementById('header-location-text');
+    if (locText) locText.textContent = `${state.user.city.split(',')[0]}, ${state.user.pin}`;
     const mobLoc = document.getElementById('mobile-location-short');
     if (mobLoc) mobLoc.textContent = state.user.pin || state.user.city.split(',')[0];
   }
@@ -1354,6 +1463,13 @@ function bindDialogCloseEvents() {
 // INIT
 // =========================================================================
 window.addEventListener('popstate', syncRoute);
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    openSearchOverlay();
+  }
+});
 
 window.addEventListener('DOMContentLoaded', async () => {
   loadLocalState();

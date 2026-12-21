@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --ink-primary: #102a2b;
-  --ink-muted: #4b6465;
-  --surface-glass: rgba(255, 255, 255, 0.86);
+  --ink-primary: #0f2c2d;
+  --ink-muted: #4a6364;
+  --surface-glass: rgba(255, 255, 255, 0.84);
   --surface-glass-strong: rgba(255, 255, 255, 0.94);
-  --border-soft: rgba(15, 61, 62, 0.12);
+  --border-soft: rgba(15, 61, 62, 0.11);
 }
 
 body {
@@ -25,7 +25,6 @@ body {
   background-attachment: fixed;
 }
 
-/* Subtle decorative spice-dot texture layer */
 .mesh-texture {
   position: relative;
 }
@@ -45,22 +44,45 @@ body {
 }
 
 .hero-heading {
-  font-size: clamp(1.65rem, 1.15rem + 2vw, 3.25rem);
+  font-size: clamp(1.55rem, 1.05rem + 2vw, 3.15rem);
   line-height: 1.08;
 }
 
 .glass-panel {
   background: var(--surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-soft);
 }
 
 .glass-panel-strong {
   background: var(--surface-glass-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-soft);
+}
+
+/* Unique floating pill header glass */
+.floating-nav-glass {
+  background: rgba(255, 252, 246, 0.84);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(15, 61, 62, 0.12);
+  box-shadow:
+    0 12px 34px -10px rgba(15, 61, 62, 0.14),
+    0 2px 6px rgba(194, 65, 12, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Unique floating dark-emerald mobile bottom dock */
+.floating-mobile-dock {
+  background: rgba(11, 51, 52, 0.92);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 18px 40px -10px rgba(9, 43, 44, 0.45),
+    0 0 0 1px rgba(251, 191, 36, 0.14);
 }
 
 .brand-header-gradient {
@@ -68,7 +90,7 @@ body {
 }
 
 .brand-promo-gradient {
-  background: linear-gradient(90deg, #b45309 0%, #be123c 48%, #0f766e 100%);
+  background: linear-gradient(90deg, #7c2d12 0%, #be123c 48%, #0f766e 100%);
 }
 
 .brand-cta-gradient {
@@ -77,6 +99,12 @@ body {
 
 .brand-footer-gradient {
   background: linear-gradient(135deg, #092b2c 0%, #134e4a 55%, #3f1629 100%);
+}
+
+/* Soft spinning subtle gradient ring on logo mark */
+.logo-orb {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 48%, #be123c 100%);
+  box-shadow: 0 6px 18px -4px rgba(194, 65, 12, 0.45);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -124,8 +152,8 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(9, 43, 44, 0.58);
-  backdrop-filter: blur(4px);
+  background: rgba(9, 43, 44, 0.54);
+  backdrop-filter: blur(5px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -136,6 +164,16 @@ dialog.app-modal {
   border: 0;
   background: transparent;
   max-height: 92dvh;
+  overflow: visible;
+}
+
+dialog.app-search-modal {
+  margin: 4.5rem auto auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 42rem;
+  width: calc(100% - 1.5rem);
   overflow: visible;
 }
 
@@ -157,6 +195,7 @@ dialog.app-drawer::backdrop {
 }
 
 dialog.app-modal:not([open]),
+dialog.app-search-modal:not([open]),
 dialog.app-drawer:not([open]) {
   display: none;
 }
@@ -166,22 +205,21 @@ dialog.app-drawer[open] {
   flex-direction: column;
 }
 
-/* Mobile bottom bar safe spacing */
-.mobile-bottom-nav {
-  padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+/* Floating mobile dock safe area */
+.mobile-dock-wrap {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 .page-bottom-pad {
-  padding-bottom: 5.5rem;
+  padding-bottom: 6.25rem;
 }
 
 @media (min-width: 1024px) {
   .page-bottom-pad {
-    padding-bottom: 2rem;
+    padding-bottom: 2.5rem;
   }
 }
 
-/* Subtle custom focus ring */
 input:focus-visible,
 select:focus-visible,
 button:focus-visible {
