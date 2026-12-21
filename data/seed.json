@@ -1,0 +1,196 @@
+{
+  "storeConfig": {
+    "heroBadge": "Shuddh Desi Masale • Direct From Indian Farms",
+    "heroTitle": "Freshly Stone-Ground Kashmiri Mirch, Haldi & Garam Masala",
+    "heroSubtitle": "Small-batch roasted, lab-tested purity, and sealed fresh to lock in aroma and natural oils. Delivered safely across India.",
+    "offerCode": "MASALA10",
+    "offerText": "Use code MASALA10 for 10% OFF • Free Pan-India Shipping above ₹299 • 100% Pure Agmark & FSSAI Certified",
+    "freeDeliveryThreshold": 299,
+    "deliveryFee": 25,
+    "showOfferStrip": true,
+    "codEnabled": true
+  },
+  "coupons": {
+    "MASALA10": { "type": "percent", "value": 10, "label": "10% OFF" },
+    "FRESH20": { "type": "percent", "value": 20, "label": "20% OFF" }
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Kashmiri Lal Mirch Powder",
+      "hindi": "कश्मीरी लाल मिर्च पाउडर",
+      "category": "Powdered",
+      "price": 165,
+      "mrp": 220,
+      "pack": "250g",
+      "rating": 4.8,
+      "reviews": 1420,
+      "stock": 34,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/mirch.jpg",
+      "desc": "Rich natural red color with mild, authentic Kashmiri heat. Stone-ground at low temperatures to preserve essential oils."
+    },
+    {
+      "id": 2,
+      "name": "Organic Salem Haldi Powder",
+      "hindi": "शुद्ध हल्दी पाउडर",
+      "category": "Powdered",
+      "price": 129,
+      "mrp": 175,
+      "pack": "250g",
+      "rating": 4.9,
+      "reviews": 2180,
+      "stock": 48,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/haldi.jpg",
+      "desc": "High-curcumin (5%+) farm-fresh turmeric powder with vibrant golden aroma and zero artificial color."
+    },
+    {
+      "id": 3,
+      "name": "Himalayan Pink Sendha Namak",
+      "hindi": "सेंधा नमक (पिंक सॉल्ट)",
+      "category": "Salt",
+      "price": 89,
+      "mrp": 120,
+      "pack": "500g",
+      "rating": 4.7,
+      "reviews": 980,
+      "stock": 60,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/namak.jpg",
+      "desc": "Unrefined mineral-rich Himalayan pink rock salt, ideal for daily cooking and fasting (vrat)."
+    },
+    {
+      "id": 4,
+      "name": "Shahi Garam Masala Blend",
+      "hindi": "शाही गरम मसाला",
+      "category": "Blends",
+      "price": 195,
+      "mrp": 260,
+      "pack": "200g",
+      "rating": 4.9,
+      "reviews": 1650,
+      "stock": 18,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/garam.jpg",
+      "desc": "Royal blend of 14 slow-roasted whole spices including green cardamom, cloves, cinnamon, javitri, and black pepper."
+    },
+    {
+      "id": 5,
+      "name": "Fresh Roasted Dhaniya Powder",
+      "hindi": "धनिया पाउडर",
+      "category": "Powdered",
+      "price": 110,
+      "mrp": 150,
+      "pack": "250g",
+      "rating": 4.6,
+      "reviews": 740,
+      "stock": 22,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/dhaniya.jpg",
+      "desc": "Aromatic Kota coriander seeds freshly ground for rich curry thickness and authentic home-style flavor."
+    },
+    {
+      "id": 6,
+      "name": "Teekha Guntur Red Chilli Powder",
+      "hindi": "तीखी लाल मिर्च",
+      "category": "Powdered",
+      "price": 145,
+      "mrp": 190,
+      "pack": "250g",
+      "rating": 4.5,
+      "reviews": 510,
+      "stock": 0,
+      "outOfStock": true,
+      "assured": true,
+      "img": "/images/mirch.jpg",
+      "desc": "Fiery Guntur chillies for spicy tadkas, pickles, and Rajasthani curries."
+    },
+    {
+      "id": 7,
+      "name": "Royal Khada Masala Pack (Whole)",
+      "hindi": "खड़े मसाले पैक",
+      "category": "Whole",
+      "price": 249,
+      "mrp": 340,
+      "pack": "200g",
+      "rating": 4.8,
+      "reviews": 630,
+      "stock": 12,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/garam.jpg",
+      "desc": "Hand-picked whole Elaichi, Dalchini, Laung, Tejpatta, and Chakra Phool for Biryani and Pulao."
+    },
+    {
+      "id": 8,
+      "name": "Complete Kitchen Masala Combo",
+      "hindi": "किचन मसाला कॉम्बो (4 Pack)",
+      "category": "Combos",
+      "price": 499,
+      "mrp": 699,
+      "pack": "1kg Combo",
+      "rating": 4.9,
+      "reviews": 3120,
+      "stock": 15,
+      "outOfStock": false,
+      "assured": true,
+      "img": "/images/haldi.jpg",
+      "desc": "Value pack of Lal Mirch (250g) + Haldi (250g) + Dhaniya (250g) + Sendha Namak (250g)."
+    }
+  ],
+  "wishlist": [1, 4],
+  "orders": [
+    {
+      "id": "MSL-84921",
+      "customerName": "Ankit Verma",
+      "mobile": "9829011223",
+      "address": "Ward 12, Station Road, Surajgarh, Rajasthan 333029",
+      "items": [
+        { "name": "Kashmiri Lal Mirch Powder", "qty": 2, "price": 165 },
+        { "name": "Organic Salem Haldi Powder", "qty": 1, "price": 129 }
+      ],
+      "total": 459,
+      "paymentMethod": "UPI (Google Pay)",
+      "statusIndex": 3,
+      "date": "Today, 2:15 PM"
+    },
+    {
+      "id": "MSL-84890",
+      "customerName": "Priya Choudhary",
+      "mobile": "9414055667",
+      "address": "Sector 4, Near Gandhi Chowk, Jhunjhunu, Rajasthan 333001",
+      "items": [
+        { "name": "Complete Kitchen Masala Combo", "qty": 1, "price": 499 }
+      ],
+      "total": 499,
+      "paymentMethod": "Cash on Delivery (COD)",
+      "statusIndex": 1,
+      "date": "Today, 11:40 AM"
+    }
+  ],
+  "customers": [
+    {
+      "name": "Ankit Verma",
+      "mobile": "9829011223",
+      "address": "Ward 12, Station Road",
+      "city": "Surajgarh, Rajasthan",
+      "pin": "333029",
+      "ordersCount": 4
+    },
+    {
+      "name": "Priya Choudhary",
+      "mobile": "9414055667",
+      "address": "Sector 4, Near Gandhi Chowk",
+      "city": "Jhunjhunu, Rajasthan",
+      "pin": "333001",
+      "ordersCount": 2
+    }
+  ],
+  "notifications": []
+}

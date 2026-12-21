@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>masala.com — Farm-Fresh Heritage Indian Spices</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23881337'/%3E%3Cstop offset='0.5' stop-color='%23c2410c'/%3E%3Cstop offset='1' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M33 14c2 6 8 9 10 17 2 8-3 19-11 19s-13-7-13-15c0-6 3-11 7-14 0 4 2 6 4 6 0-5 1-9 3-13z'/%3E%3C/svg%3E" />
+  <meta name="description" content="Shop pure Kashmiri Lal Mirch, Organic Salem Haldi, Himalayan Sendha Namak, Dhaniya Powder & Shahi Garam Masala. Stone-ground fresh & delivered across India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/vendor/lucide.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body class="mesh-texture antialiased overflow-x-hidden">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true" class="fixed bottom-20 lg:bottom-5 right-4 z-[90] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMER WEBSITE (masala.com) — FULL-SCREEN PC + NATIVE-STYLE MOBILE  -->
+  <!-- ===================================================================== -->
+  <div class="min-h-[100dvh] flex flex-col">
+
+    <!-- PROMO STRIP (FULL-WIDTH) -->
+    <div id="offer-strip" class="brand-promo-gradient text-white text-[11px] sm:text-xs py-1.5 px-3 sm:px-6 lg:px-10">
+      <div class="w-full flex items-center justify-between gap-3 overflow-x-auto no-scrollbar whitespace-nowrap">
+        <div id="offer-strip-text" class="font-medium flex items-center gap-2">
+          <span class="bg-amber-300 text-[#451a03] font-extrabold px-2 py-0.5 rounded-full text-[10px] tracking-wide">FESTIVE OFFER</span>
+          <span>Use code <strong>MASALA10</strong> for 10% OFF • Free Pan-India Shipping above ₹299 • 100% Pure Agmark &amp; FSSAI Certified</span>
+        </div>
+        <button type="button" onclick="copyCoupon('MASALA10')" class="text-[11px] font-bold bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full transition shrink-0">Copy Code</button>
+      </div>
+    </div>
+
+    <!-- HEADER: DISTINCT DESKTOP & MOBILE LAYOUT -->
+    <header class="brand-header-gradient text-white shadow-lg sticky top-0 z-40">
+      <div class="w-full px-3 sm:px-6 lg:px-10 xl:px-12 py-2.5 lg:py-3 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 lg:gap-5">
+        <!-- Brand + Location -->
+        <div class="flex items-center gap-3 lg:gap-5 shrink-0">
+          <button type="button" onclick="navigateTo('/')" class="flex items-center gap-2.5 text-left group">
+            <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-2xl bg-gradient-to-br from-amber-300 via-orange-500 to-rose-600 flex items-center justify-center shadow-lg ring-2 ring-white/20">
+              <i data-lucide="flame" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="font-display text-lg lg:text-xl font-extrabold tracking-tight leading-none">masala<span class="text-amber-300">.com</span></div>
+              <div class="text-[10px] font-semibold text-teal-200 tracking-wide mt-0.5">Farm-Fresh Heritage Spices</div>
+            </div>
+          </button>
+
+          <!-- Desktop Delivery Location -->
+          <button type="button" onclick="openAuthModal('address')" class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition text-left">
+            <i data-lucide="map-pin" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <div class="leading-tight">
+              <div class="text-[10px] text-teal-100/90">Deliver to</div>
+              <div id="header-location-text" class="text-xs font-bold text-white max-w-[170px] truncate">Surajgarh, 333029</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Search Bar (Desktop inline center / Mobile compact row 2) -->
+        <div class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl xl:max-w-3xl">
+          <form onsubmit="event.preventDefault(); handleStoreFilter(true);" role="search" class="flex rounded-2xl overflow-hidden bg-white/95 text-slate-900 shadow-md ring-2 ring-transparent focus-within:ring-amber-300">
+            <label for="search-category" class="sr-only">Spice Category</label>
+            <select id="search-category" onchange="handleStoreFilter(true)" class="bg-teal-50 text-xs font-bold px-3 py-2.5 border-r border-teal-100 text-[#0f3d3e] focus:outline-none hidden sm:block">
+              <option value="All">All Spices</option>
+              <option value="Powdered">Powdered</option>
+              <option value="Whole">Whole Spices</option>
+              <option value="Salt">Namak &amp; Salt</option>
+              <option value="Blends">Blends</option>
+              <option value="Combos">Combos</option>
+            </select>
+            <label for="search-input" class="sr-only">Search spices</label>
+            <input id="search-input" oninput="handleStoreFilter(false)" type="search" enterkeyhint="search" placeholder="Search Lal Mirch, Haldi, Sendha Namak, Garam Masala..." class="w-full px-3.5 py-2.5 text-sm bg-transparent focus:outline-none" />
+            <button type="submit" aria-label="Search spices" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-[#2b1005] px-4 sm:px-5 flex items-center justify-center transition font-bold">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- Header Actions (Desktop full / Mobile compact top-right) -->
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Mobile Location Pill -->
+          <button type="button" onclick="openAuthModal('address')" class="lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span id="mobile-location-short" class="max-w-[76px] truncate">333029</span>
+          </button>
+
+          <button type="button" id="btn-account" onclick="handleAccountClick()" class="px-2 sm:px-3 py-1.5 rounded-xl hover:bg-white/15 transition text-left flex items-center gap-2">
+            <i data-lucide="user" class="w-4 h-4 text-amber-300"></i>
+            <div class="hidden lg:block leading-tight">
+              <div id="header-user-greet" class="text-[10px] text-teal-100">Hello, Sign in</div>
+              <div id="header-user-label" class="text-xs font-bold">Mobile OTP</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="navigateTo('/orders')" class="hidden lg:flex px-3 py-1.5 rounded-xl hover:bg-white/15 transition text-left items-center gap-2 relative">
+            <i data-lucide="package-check" class="w-4 h-4 text-emerald-300"></i>
+            <div class="leading-tight">
+              <div class="text-[10px] text-teal-100">Track</div>
+              <div class="text-xs font-bold">Orders</div>
+            </div>
+            <span id="orders-badge" class="absolute -top-1 -right-1 bg-emerald-400 text-[#062925] text-[10px] font-extrabold px-1.5 rounded-full shadow">2</span>
+          </button>
+
+          <button type="button" onclick="toggleWishlistFilter()" id="btn-wishlist-nav" class="hidden lg:flex p-2.5 rounded-xl hover:bg-white/15 transition relative" title="Saved Wishlist" aria-label="Toggle wishlist filter">
+            <i data-lucide="heart" class="w-4 h-4 text-rose-300"></i>
+            <span id="wishlist-badge" class="hidden absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[10px] font-bold px-1.5 rounded-full">0</span>
+          </button>
+
+          <button type="button" onclick="toggleCartDrawer(true)" class="bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-[#2b1005] px-3 sm:px-3.5 py-2 rounded-xl transition flex items-center gap-2 shadow-md font-extrabold relative" aria-label="Open spice cart">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span id="cart-count-badge" class="bg-[#0b3b3c] text-white text-[10px] font-extrabold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
+            <span id="cart-total-header" class="text-xs font-extrabold hidden sm:inline">₹0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DESKTOP SUB-NAVIGATION BAR (PC ONLY) -->
+      <nav aria-label="Spice categories" class="hidden lg:flex w-full px-10 xl:px-12 py-2 border-t border-white/10 items-center justify-between text-xs bg-black/15">
+        <div id="desktop-nav-cats" class="flex items-center gap-1.5">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="flex items-center gap-4 text-teal-100/90 font-medium">
+          <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i> Agmark &amp; FSSAI Certified</span>
+          <span class="flex items-center gap-1.5"><i data-lucide="truck" class="w-3.5 h-3.5 text-emerald-300"></i> Free Shipping ₹299+</span>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- STORE VIEW: HOME / CATALOG (FULL-SCREEN PC + COMPACT MOBILE)      -->
+    <!-- ================================================================= -->
+    <main id="store-view-home" class="flex-1 w-full px-3 sm:px-6 lg:px-10 xl:px-12 pt-4 lg:pt-6 page-bottom-pad space-y-5 lg:space-y-7">
+
+      <!-- HERO SECTION: SPLIT SHOWCASE ON PC, STACKED CARD ON MOBILE -->
+      <section class="relative rounded-3xl overflow-hidden shadow-xl border border-white/50 bg-[#102d2e]">
+        <!-- Mixed-color ambient glow behind hero -->
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0b3b3c] via-[#134e4a] to-[#6b1d36]"></div>
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-amber-400/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-1/4 w-80 h-80 rounded-full bg-teal-300/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-10 p-5 sm:p-7 lg:p-10 xl:p-12">
+          <!-- Copy Column -->
+          <div class="lg:col-span-7 space-y-3.5 lg:space-y-5 text-white">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] sm:text-xs font-bold backdrop-blur-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span id="hero-badge-text">Shuddh Desi Masale • Direct From Indian Farms</span>
+            </div>
+            <h1 id="hero-title-text" class="font-display hero-heading font-extrabold tracking-tight">
+              Freshly Stone-Ground Kashmiri Mirch, Haldi &amp; Garam Masala
+            </h1>
+            <p id="hero-subtitle-text" class="text-xs sm:text-sm lg:text-base text-teal-100/95 max-w-2xl leading-relaxed">
+              Small-batch roasted, lab-tested purity, and sealed fresh to lock in aroma and natural oils. Delivered safely across India.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+              <button type="button" onclick="scrollToProducts()" class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 hover:brightness-105 text-[#2c1104] font-extrabold text-xs sm:text-sm px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
+                <span>Explore Spice Store</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="navigateTo('/orders')" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl backdrop-blur-sm transition flex items-center gap-2">
+                <i data-lucide="truck" class="w-4 h-4"></i>
+                <span>Track Order</span>
+              </button>
+            </div>
+            <!-- Desktop Quick Stats -->
+            <div class="hidden lg:flex items-center gap-8 pt-2 border-t border-white/15 text-xs">
+              <div><div class="text-lg font-extrabold text-amber-300">100%</div><div class="text-teal-100/80">Pure &amp; Unadulterated</div></div>
+              <div><div class="text-lg font-extrabold text-emerald-300">50,000+</div><div class="text-teal-100/80">Happy Indian Kitchens</div></div>
+              <div><div class="text-lg font-extrabold text-rose-200">Zero</div><div class="text-teal-100/80">Artificial Colors</div></div>
+            </div>
+          </div>
+
+          <!-- Visual Showcase Column -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 aspect-[16/9] lg:aspect-[4/3]">
+              <img src="/images/hero.jpg" alt="Authentic Indian Spices Collection" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-full bg-white/90 text-[#0f3d3e] shadow flex items-center gap-1">
+                  <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-600"></i> Cold-Ground Fresh
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-400 text-[#2c1104] shadow flex items-center gap-1">
+                  <i data-lucide="award" class="w-3.5 h-3.5"></i> Heritage Quality
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRUST HIGHLIGHTS (MIXED TINT GLASS CARDS) -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shrink-0 shadow">
+            <i data-lucide="truck" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-[#102a2b]">Free Shipping</div>
+            <div class="text-[10px] sm:text-xs text-[#4b6465]">Orders above ₹299</div>
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow">
+            <i data-lucide="badge-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-[#102a2b]">Lab-Tested Purity</div>
+            <div class="text-[10px] sm:text-xs text-[#4b6465]">100% Pure, No Colors</div>
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-rose-600 to-pink-600 text-white flex items-center justify-center shrink-0 shadow">
+            <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-[#102a2b]">Razorpay Secure</div>
+            <div class="text-[10px] sm:text-xs text-[#4b6465]">UPI, QR, Card, COD</div>
+          </div>
+        </div>
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex items-center gap-3 shadow-sm hover:shadow-md transition">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow">
+            <i data-lucide="rotate-ccw" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </div>
+          <div>
+            <div class="text-xs sm:text-sm font-bold text-[#102a2b]">Easy Replacement</div>
+            <div class="text-[10px] sm:text-xs text-[#4b6465]">7-day hassle-free return</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOBILE-ONLY CATEGORY PILLS & COMPACT FILTER BAR -->
+      <section class="lg:hidden space-y-2.5">
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="glass-panel rounded-2xl p-2.5 flex items-center justify-between gap-2 shadow-sm">
+          <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#102a2b] cursor-pointer select-none px-2 py-1 rounded-xl bg-teal-50/80 border border-teal-100">
+            <input id="hide-oos-checkbox-mobile" type="checkbox" onchange="syncOosFilter(this.checked)" class="rounded accent-[#0f766e]" />
+            <span>In Stock Only</span>
+          </label>
+          <label for="sort-select-mobile" class="sr-only">Sort products</label>
+          <select id="sort-select-mobile" onchange="syncSortFilter(this.value)" class="text-[11px] font-bold bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-[#102a2b] focus:outline-none">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Customer Rating</option>
+            <option value="discount">Highest Discount</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- MAIN STORE AREA: PC SIDEBAR + FLUID PRODUCT GRID -->
+      <section id="products-section" class="flex flex-col lg:flex-row gap-6 scroll-mt-36">
+
+        <!-- DESKTOP FILTER SIDEBAR (PC ONLY) -->
+        <aside class="hidden lg:block w-64 xl:w-72 shrink-0">
+          <div class="sticky top-36 space-y-4">
+            <div class="glass-panel rounded-3xl p-5 shadow-sm space-y-5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-lg font-bold text-[#102a2b]">Browse &amp; Filter</h2>
+                <button type="button" onclick="resetFilters()" class="text-[11px] font-bold text-[#c2410c] hover:underline">Reset</button>
+              </div>
+
+              <!-- Sidebar Category List -->
+              <div class="space-y-1.5">
+                <div class="text-[11px] uppercase tracking-wider font-extrabold text-[#4b6465] px-2">Categories</div>
+                <div id="desktop-sidebar-cats" class="space-y-1">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <hr class="border-teal-900/10" />
+
+              <!-- Availability & Wishlist Filters -->
+              <div class="space-y-2.5 text-xs">
+                <div class="text-[11px] uppercase tracking-wider font-extrabold text-[#4b6465]">Preferences</div>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/70 border border-teal-900/10 cursor-pointer hover:bg-white transition">
+                  <span class="font-semibold text-[#102a2b]">In Stock Only</span>
+                  <input id="hide-oos-checkbox" type="checkbox" onchange="syncOosFilter(this.checked)" class="w-4 h-4 accent-[#0f766e]" />
+                </label>
+                <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/70 border border-teal-900/10 cursor-pointer hover:bg-white transition">
+                  <span class="font-semibold text-[#102a2b]">Saved Wishlist Only</span>
+                  <input id="wishlist-only-checkbox" type="checkbox" onchange="setWishlistOnly(this.checked)" class="w-4 h-4 accent-[#be123c]" />
+                </label>
+              </div>
+
+              <hr class="border-teal-900/10" />
+
+              <!-- Sort Select -->
+              <div class="space-y-1.5">
+                <label for="sort-select" class="text-[11px] uppercase tracking-wider font-extrabold text-[#4b6465] block">Sort Spices By</label>
+                <select id="sort-select" onchange="syncSortFilter(this.value)" class="w-full text-xs font-bold bg-white border border-teal-900/15 rounded-xl px-3 py-2.5 text-[#102a2b]">
+                  <option value="featured">Featured Collection</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Customer Rating</option>
+                  <option value="discount">Highest Discount</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sidebar Promo Card -->
+            <div class="rounded-3xl p-5 text-white shadow-lg bg-gradient-to-br from-[#881337] via-[#c2410c] to-[#d97706] space-y-2.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-widest bg-white/20 inline-block px-2.5 py-0.5 rounded-full">Special Savings</div>
+              <div class="font-display text-lg font-bold leading-snug">Extra 20% Off Kitchen Combos</div>
+              <p class="text-[11px] text-amber-100 leading-relaxed">Apply code <strong>FRESH20</strong> or <strong>MASALA10</strong> inside your spice cart.</p>
+              <button type="button" onclick="copyCoupon('FRESH20')" class="w-full py-2 rounded-xl bg-white text-[#881337] font-extrabold text-xs hover:bg-amber-50 transition shadow">Copy FRESH20</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- FLUID PRODUCT CATALOG -->
+        <div class="flex-1 min-w-0 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="catalog-heading" class="font-display text-xl lg:text-2xl font-bold text-[#102a2b]">Bestselling Fresh Masale</h2>
+              <p class="text-xs text-[#4b6465]">Hand-picked &amp; freshly packed in moisture-lock pouches</p>
+            </div>
+            <span id="product-count-label" class="px-3 py-1 rounded-full glass-panel text-xs font-extrabold text-[#0f3d3e]">8 items</span>
+          </div>
+
+          <!-- 2 cols on mobile, 3 on tablet, 4 on desktop/widescreen (balanced 4x2 grid) -->
+          <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- STORE VIEW: ORDER TRACKING                                        -->
+    <!-- ================================================================= -->
+    <main id="store-view-orders" class="hidden flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-10 py-6 page-bottom-pad space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#102a2b]">My Orders &amp; Live Tracking</h1>
+          <p class="text-xs sm:text-sm text-[#4b6465] mt-0.5">Real-time 5-stage delivery status updates</p>
+        </div>
+        <button type="button" onclick="navigateTo('/')" class="px-4 py-2.5 rounded-xl bg-[#0f3d3e] text-white text-xs font-bold hover:bg-[#134e4a] transition flex items-center gap-1.5 shadow">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Continue Shopping
+        </button>
+      </div>
+      <div id="orders-list-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </main>
+
+    <!-- FULL-WIDTH FOOTER (CUSTOMER-ONLY) -->
+    <footer class="brand-footer-gradient text-teal-100 mt-auto py-10 px-4 sm:px-6 lg:px-10 xl:px-12 text-xs mb-16 lg:mb-0">
+      <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="space-y-2.5">
+          <div class="font-display text-xl font-extrabold text-white">masala<span class="text-amber-300">.com</span></div>
+          <p class="text-teal-100/80 leading-relaxed">India's trusted heritage spice superstore. Pure Mirch, Haldi, Dhaniya, Namak, and Shahi Garam Masala freshly stone-ground and delivered across India.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Shop Categories</div>
+          <ul class="space-y-1.5 text-teal-100/85">
+            <li><button type="button" onclick="selectCategoryAndScroll('Powdered')" class="hover:text-white transition">Powdered Spices</button></li>
+            <li><button type="button" onclick="selectCategoryAndScroll('Whole')" class="hover:text-white transition">Whole Khada Masale</button></li>
+            <li><button type="button" onclick="selectCategoryAndScroll('Blends')" class="hover:text-white transition">Royal Blends</button></li>
+            <li><button type="button" onclick="selectCategoryAndScroll('Combos')" class="hover:text-white transition">Kitchen Combos</button></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Customer Promise</div>
+          <ul class="space-y-1.5 text-teal-100/85">
+            <li>Mobile Number + OTP Login &amp; Signup</li>
+            <li>Auto-Detect Current GPS Address</li>
+            <li>Razorpay (QR, GPay, PhonePe, Paytm, Card, COD)</li>
+            <li>Real-Time 5-Stage Order Tracking</li>
+          </ul>
+        </div>
+        <div class="space-y-3">
+          <div class="font-bold text-amber-300 uppercase tracking-wider text-[11px]">Quick Actions</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="selectCategoryAndScroll('All')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-[#2c1104] font-extrabold hover:brightness-105 transition">Shop All Spices</button>
+            <button type="button" onclick="navigateTo('/orders')" class="px-3.5 py-2 rounded-xl bg-white/15 text-white font-bold hover:bg-white/25 transition">Track My Order</button>
+          </div>
+          <div class="text-[11px] text-teal-200/70 pt-1">Agmark &amp; FSSAI Certified • © 2026 masala.com</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE-ONLY FIXED BOTTOM APP NAVIGATION BAR                           -->
+  <!-- ===================================================================== -->
+  <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-panel-strong border-t border-teal-900/15 shadow-[0_-6px_24px_rgba(15,61,62,0.12)] mobile-bottom-nav px-2 pt-1.5">
+    <div class="grid grid-cols-5 gap-1 text-[10px] font-bold">
+      <button type="button" id="mnav-home" onclick="mobileNavAction('home')" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#c2410c]">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" id="mnav-shop" onclick="mobileNavAction('shop')" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#4b6465]">
+        <i data-lucide="layout-grid" class="w-5 h-5"></i>
+        <span>Spices</span>
+      </button>
+      <button type="button" id="mnav-wishlist" onclick="mobileNavAction('wishlist')" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#4b6465] relative">
+        <i data-lucide="heart" class="w-5 h-5"></i>
+        <span>Wishlist</span>
+        <span id="mobile-wishlist-badge" class="hidden absolute top-0.5 right-3 bg-rose-600 text-white text-[9px] font-extrabold px-1.5 rounded-full">0</span>
+      </button>
+      <button type="button" id="mnav-orders" onclick="mobileNavAction('orders')" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#4b6465] relative">
+        <i data-lucide="package-check" class="w-5 h-5"></i>
+        <span>Orders</span>
+        <span id="mobile-orders-badge" class="absolute top-0.5 right-3 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 rounded-full">2</span>
+      </button>
+      <button type="button" id="mnav-cart" onclick="toggleCartDrawer(true)" class="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[#4b6465] relative">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span>Cart</span>
+        <span id="mobile-cart-badge" class="absolute top-0.5 right-3 bg-[#c2410c] text-white text-[9px] font-extrabold px-1.5 rounded-full">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART DRAWER                                                -->
+  <!-- ===================================================================== -->
+  <dialog id="cart-drawer" closedby="any" aria-labelledby="cart-drawer-title" class="app-drawer shadow-2xl animate-slide-right">
+    <div class="p-4 border-b border-teal-900/10 flex items-center justify-between bg-gradient-to-r from-teal-50 via-amber-50 to-rose-50 shrink-0">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-[#0f766e]"></i>
+        <h3 id="cart-drawer-title" class="font-display font-bold text-lg text-[#102a2b]">Your Spice Cart</h3>
+        <span id="drawer-cart-count" class="text-xs font-bold bg-[#0f766e]/15 text-[#0f766e] px-2.5 py-0.5 rounded-full">0 items</span>
+      </div>
+      <button type="button" onclick="toggleCartDrawer(false)" aria-label="Close cart" class="p-1.5 rounded-lg hover:bg-black/5 text-[#102a2b]">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#fffdf9]">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- COUPON + BILL SUMMARY -->
+    <div id="cart-footer" class="p-4 border-t border-teal-900/10 bg-gradient-to-b from-amber-50/50 to-teal-50/50 space-y-3 shrink-0">
+      <form onsubmit="event.preventDefault(); applyCoupon();" class="flex gap-2">
+        <label for="coupon-input" class="sr-only">Coupon code</label>
+        <input id="coupon-input" type="text" placeholder="Enter coupon (MASALA10)" class="flex-1 text-xs border border-teal-900/20 rounded-xl px-3 py-2.5 uppercase font-semibold bg-white" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-[#0f3d3e] text-white text-xs font-bold hover:bg-[#134e4a] transition">Apply</button>
+      </form>
+      <div class="space-y-1 text-xs text-[#4b6465]">
+        <div class="flex justify-between"><span>Item Total</span><span id="bill-subtotal" class="font-bold text-[#102a2b]">₹0</span></div>
+        <div class="flex justify-between"><span>Shipping Fee</span><span id="bill-delivery" class="font-bold text-emerald-700">FREE</span></div>
+        <div id="bill-discount-row" class="hidden flex justify-between text-emerald-700 font-bold"><span>Coupon Discount</span><span id="bill-discount">-₹0</span></div>
+        <div class="flex justify-between text-sm font-extrabold text-[#102a2b] pt-2 border-t border-teal-900/10">
+          <span>To Pay</span><span id="bill-total">₹0</span>
+        </div>
+      </div>
+      <button type="button" onclick="proceedToCheckout()" class="w-full py-3 rounded-2xl brand-cta-gradient hover:brightness-105 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+        <span>Proceed to Checkout</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE NUMBER + OTP LOGIN / SIGNUP & GPS ADDRESS MODAL                -->
+  <!-- ===================================================================== -->
+  <dialog id="auth-modal" closedby="any" aria-labelledby="auth-modal-title" class="app-modal w-full max-w-md p-4">
+    <div class="bg-white w-full rounded-3xl shadow-2xl overflow-hidden animate-fade-up border border-teal-900/10">
+      <div class="brand-header-gradient text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 id="auth-modal-title" class="font-display text-lg font-bold">Login / Signup to masala.com</h3>
+          <p class="text-xs text-teal-100">Fast Mobile Number + OTP Verification</p>
+        </div>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close login dialog" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- STEP 1: MOBILE NUMBER -->
+        <form id="auth-step-mobile" onsubmit="event.preventDefault(); sendOtp();" class="space-y-4">
+          <div class="flex bg-teal-50 p-1 rounded-2xl text-xs font-bold">
+            <button type="button" id="auth-mode-login" onclick="setAuthMode('login')" class="flex-1 py-2 rounded-xl bg-white shadow text-[#0f3d3e]">Login</button>
+            <button type="button" id="auth-mode-signup" onclick="setAuthMode('signup')" class="flex-1 py-2 rounded-xl text-[#4b6465]">New User Signup</button>
+          </div>
+          <div>
+            <label for="auth-mobile-input" class="block text-xs font-bold text-[#102a2b] mb-1.5">Enter Mobile Number</label>
+            <div class="flex items-center border border-teal-900/20 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-amber-500">
+              <span class="bg-amber-50 px-3 py-2.5 text-sm font-bold text-[#92400e] border-r border-teal-900/10">+91</span>
+              <input id="auth-mobile-input" name="mobile" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" enterkeyhint="next" placeholder="9876543210" class="w-full px-3 py-2.5 text-sm font-semibold focus:outline-none" />
+            </div>
+          </div>
+          <button type="submit" id="btn-send-otp" class="w-full py-3 rounded-2xl brand-cta-gradient hover:brightness-105 text-white font-bold text-sm shadow transition">Send 4-Digit OTP</button>
+        </form>
+
+        <!-- STEP 2: OTP VERIFY -->
+        <form id="auth-step-otp" onsubmit="event.preventDefault(); verifyOtp();" class="hidden space-y-4">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+            <span>Demo OTP sent to <strong id="otp-sent-mobile">+91</strong></span>
+            <span class="font-extrabold text-sm bg-emerald-600 text-white px-2.5 py-0.5 rounded-lg" id="demo-otp-code">4829</span>
+          </div>
+          <div>
+            <label for="auth-otp-input" class="block text-xs font-bold text-[#102a2b] mb-1.5">Enter 4-Digit OTP</label>
+            <input id="auth-otp-input" name="otp" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="4" enterkeyhint="next" placeholder="Enter OTP" class="w-full text-center tracking-[0.5em] text-lg font-extrabold border border-teal-900/20 rounded-xl py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="backToMobile()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Back</button>
+            <button type="submit" id="btn-verify-otp" class="flex-1 py-2.5 rounded-xl bg-[#0f766e] hover:bg-[#115e59] text-white font-bold text-sm shadow transition">Verify &amp; Continue</button>
+          </div>
+        </form>
+
+        <!-- STEP 3: ADDRESS + CURRENT LOCATION GPS -->
+        <form id="auth-step-address" onsubmit="event.preventDefault(); saveAddressAndContinue();" class="hidden space-y-3.5">
+          <button type="button" onclick="detectCurrentLocation()" id="btn-gps-locate" class="w-full py-2.5 px-3 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0f3d3e] font-bold text-xs flex items-center justify-center gap-2 transition">
+            <i data-lucide="crosshair" class="w-4 h-4"></i>
+            <span>Use My Current Location (Auto-Fill GPS)</span>
+          </button>
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <label for="addr-name" class="font-bold text-[#102a2b] block mb-1">Full Name *</label>
+              <input id="addr-name" name="fullname" type="text" autocomplete="name" enterkeyhint="next" placeholder="e.g., Rahul Sharma" required class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+            </div>
+            <div>
+              <label for="addr-line" class="font-bold text-[#102a2b] block mb-1">House No., Street, Landmark *</label>
+              <input id="addr-line" name="street-address" type="text" autocomplete="shipping street-address" enterkeyhint="next" placeholder="e.g., Main Market Road, Near Bus Stand" required class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="addr-city" class="font-bold text-[#102a2b] block mb-1">City &amp; State *</label>
+                <input id="addr-city" name="city" type="text" autocomplete="shipping address-level2" enterkeyhint="next" placeholder="Surajgarh, Rajasthan" required class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+              </div>
+              <div>
+                <label for="addr-pin" class="font-bold text-[#102a2b] block mb-1">Pincode *</label>
+                <input id="addr-pin" name="postal-code" type="text" autocomplete="shipping postal-code" inputmode="numeric" maxlength="6" enterkeyhint="done" placeholder="333029" required class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="btn-save-address" class="w-full py-3 rounded-2xl brand-cta-gradient hover:brightness-105 text-white font-bold text-sm shadow transition">Save Address &amp; Continue</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- RAZORPAY CHECKOUT MODAL                                               -->
+  <!-- ===================================================================== -->
+  <dialog id="razorpay-modal" closedby="any" aria-labelledby="rzp-modal-title" class="app-modal w-full max-w-lg p-3 sm:p-4">
+    <div class="bg-white w-full rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[90dvh] overflow-y-auto border border-teal-900/10">
+      <div class="brand-header-gradient text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-300 text-[#0f3d3e] flex items-center justify-center font-extrabold text-lg shadow">M</div>
+          <div>
+            <div id="rzp-modal-title" class="text-sm font-extrabold flex items-center gap-1.5">
+              <span>masala.com</span>
+              <span class="text-[10px] bg-emerald-400/25 text-emerald-200 px-1.5 py-0.5 rounded font-semibold">Razorpay Trusted</span>
+            </div>
+            <div class="text-xs text-teal-100">Payable Amount: <strong id="rzp-amount" class="text-amber-300 text-sm">₹0</strong></div>
+          </div>
+        </div>
+        <button type="button" onclick="closeRazorpayModal()" aria-label="Close checkout" class="p-1.5 rounded-lg hover:bg-white/15">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 min-h-[340px]">
+        <div class="bg-teal-50/70 border-b sm:border-b-0 sm:border-r border-teal-900/10 p-2.5 flex sm:flex-col gap-1 overflow-x-auto no-scrollbar text-xs">
+          <button type="button" id="pay-tab-qr" onclick="selectPaymentMethod('qr')" class="pay-tab-btn px-3 py-2.5 rounded-xl font-bold bg-[#0f766e] text-white text-left flex items-center gap-2 shrink-0">
+            <i data-lucide="qr-code" class="w-4 h-4"></i> UPI QR
+          </button>
+          <button type="button" id="pay-tab-upi" onclick="selectPaymentMethod('upi')" class="pay-tab-btn px-3 py-2.5 rounded-xl font-semibold text-[#102a2b] hover:bg-teal-100 text-left flex items-center gap-2 shrink-0">
+            <i data-lucide="smartphone" class="w-4 h-4"></i> GPay / PhonePe / Paytm
+          </button>
+          <button type="button" id="pay-tab-card" onclick="selectPaymentMethod('card')" class="pay-tab-btn px-3 py-2.5 rounded-xl font-semibold text-[#102a2b] hover:bg-teal-100 text-left flex items-center gap-2 shrink-0">
+            <i data-lucide="credit-card" class="w-4 h-4"></i> Card
+          </button>
+          <button type="button" id="pay-tab-netbanking" onclick="selectPaymentMethod('netbanking')" class="pay-tab-btn px-3 py-2.5 rounded-xl font-semibold text-[#102a2b] hover:bg-teal-100 text-left flex items-center gap-2 shrink-0">
+            <i data-lucide="landmark" class="w-4 h-4"></i> Netbanking
+          </button>
+          <button type="button" id="pay-tab-cod" onclick="selectPaymentMethod('cod')" class="pay-tab-btn px-3 py-2.5 rounded-xl font-semibold text-[#102a2b] hover:bg-teal-100 text-left flex items-center gap-2 shrink-0">
+            <i data-lucide="banknote" class="w-4 h-4"></i> Cash on Delivery
+          </button>
+        </div>
+
+        <div class="sm:col-span-2 p-4 flex flex-col justify-between space-y-4">
+          <div id="pay-panel-qr" class="text-center space-y-3">
+            <div class="text-xs font-bold text-[#102a2b]">Scan QR with GPay, PhonePe, Paytm or BHIM</div>
+            <div class="inline-block p-3 bg-white border-2 border-[#0f766e] rounded-2xl shadow-sm">
+              <svg width="136" height="136" viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UPI QR Code for masala.com@razorpay">
+                <rect width="29" height="29" fill="white" />
+                <path fill="#0f3d3e" d="M2 2h7v7H2V2zm1 1v5h5V3H3zm1 1h3v3H4V4zm16-2h7v7h-7V2zm1 1v5h5V3h-5zm1 1h3v3h-3V4zM2 20h7v7H2v-7zm1 1v5h5v-5H3zm1 1h3v3H4v-3zm7-19h2v2h-2V3zm3 0h2v4h-2V3zm3 2h2v2h-2V5zm-6 3h3v2h-3V8zm5 1h2v3h-2V9zM3 11h3v2H3v-2zm5 0h2v3H8v-3zm3 1h4v2h-4v-2zm6 0h3v2h-3v-2zm5 0h4v2h-4v-2zM3 15h4v2H3v-2zm6 1h2v2H9v-2zm4-1h3v3h-3v-3zm5 1h2v3h-2v-3zm4-1h4v3h-4v-3zm-11 5h3v2h-3v-2zm5 0h2v4h-2v-4zm4 1h3v2h-3v-2zm-9 3h2v3h-2v-3zm4 1h4v2h-4v-2zm6 0h3v2h-3v-2z" />
+              </svg>
+            </div>
+            <div class="text-[11px] text-[#4b6465]">UPI ID: <strong class="text-[#102a2b]">masala.com@razorpay</strong></div>
+          </div>
+
+          <div id="pay-panel-upi" class="hidden space-y-3 text-xs">
+            <div class="font-bold text-[#102a2b]">Select UPI App</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="pickUpiApp('Google Pay')" class="upi-app-btn p-2.5 rounded-xl border-2 border-[#0f766e] bg-teal-50 font-bold text-center">Google Pay</button>
+              <button type="button" onclick="pickUpiApp('PhonePe')" class="upi-app-btn p-2.5 rounded-xl border border-slate-200 hover:border-[#0f766e] font-bold text-center">PhonePe</button>
+              <button type="button" onclick="pickUpiApp('Paytm')" class="upi-app-btn p-2.5 rounded-xl border border-slate-200 hover:border-[#0f766e] font-bold text-center">Paytm</button>
+            </div>
+            <div>
+              <label for="upi-id-input" class="font-semibold text-[#4b6465] block mb-1">Or Enter UPI ID</label>
+              <input id="upi-id-input" type="text" placeholder="yourname@okaxis" class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+            </div>
+          </div>
+
+          <div id="pay-panel-card" class="hidden space-y-2.5 text-xs">
+            <div class="font-bold text-[#102a2b]">Credit / Debit Card</div>
+            <div>
+              <label for="card-number" class="font-semibold text-[#4b6465] block mb-1">Card Number</label>
+              <input id="card-number" name="cc-number" type="text" autocomplete="cc-number" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="card-exp" class="font-semibold text-[#4b6465] block mb-0.5">Expiry Date</label>
+                <span id="card-exp-hint" class="block text-[10px] text-slate-500 mb-1">Format: MM/YY</span>
+                <input id="card-exp" name="cc-exp" type="text" autocomplete="cc-exp" aria-describedby="card-exp-hint" maxlength="5" placeholder="MM/YY" class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+              </div>
+              <div>
+                <label for="card-cvv" class="font-semibold text-[#4b6465] block mb-0.5">Security Code (CVV)</label>
+                <span class="block text-[10px] text-slate-500 mb-1">3 or 4 digits</span>
+                <input id="card-cvv" name="cc-csc" type="text" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+              </div>
+            </div>
+            <div>
+              <label for="card-name" class="font-semibold text-[#4b6465] block mb-1">Cardholder Name</label>
+              <input id="card-name" name="cc-name" type="text" autocomplete="cc-name" placeholder="Name as on card" class="w-full border border-teal-900/20 rounded-xl px-3 py-2" />
+            </div>
+          </div>
+
+          <div id="pay-panel-netbanking" class="hidden space-y-2.5 text-xs">
+            <div class="font-bold text-[#102a2b]">Select Your Bank</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="pickBank('SBI')" class="bank-btn p-2.5 rounded-xl border-2 border-[#0f766e] bg-teal-50 font-bold">SBI Bank</button>
+              <button type="button" onclick="pickBank('HDFC')" class="bank-btn p-2.5 rounded-xl border border-slate-200 font-bold">HDFC Bank</button>
+              <button type="button" onclick="pickBank('ICICI')" class="bank-btn p-2.5 rounded-xl border border-slate-200 font-bold">ICICI Bank</button>
+              <button type="button" onclick="pickBank('Axis Bank')" class="bank-btn p-2.5 rounded-xl border border-slate-200 font-bold">Axis Bank</button>
+              <button type="button" onclick="pickBank('Kotak')" class="bank-btn p-2.5 rounded-xl border border-slate-200 font-bold">Kotak Bank</button>
+              <button type="button" onclick="pickBank('PNB')" class="bank-btn p-2.5 rounded-xl border border-slate-200 font-bold">PNB Bank</button>
+            </div>
+          </div>
+
+          <div id="pay-panel-cod" class="hidden space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 space-y-1">
+              <div class="font-bold flex items-center gap-1.5"><i data-lucide="banknote" class="w-4 h-4"></i> Cash / UPI on Delivery</div>
+              <p>Pay in cash or scan UPI QR when your fresh spices arrive at your doorstep.</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <button type="button" onclick="completePayment()" id="rzp-pay-btn" class="w-full py-3 rounded-2xl brand-cta-gradient hover:brightness-105 text-white font-extrabold text-sm shadow-lg transition">
+              Pay Now via Razorpay
+            </button>
+            <div class="text-[10px] text-center text-[#4b6465] mt-1.5">Secured by Razorpay • 256-bit SSL Encryption</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT DETAIL MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <dialog id="product-modal" closedby="any" aria-label="Product details" class="app-modal w-full max-w-2xl p-4">
+    <div id="product-modal-content" class="bg-white w-full rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[90dvh] overflow-y-auto border border-teal-900/10">
+      <!-- Rendered by JS -->
+    </div>
+  </dialog>
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-primary: #102a2b;
+  --ink-muted: #4b6465;
+  --surface-glass: rgba(255, 255, 255, 0.86);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --border-soft: rgba(15, 61, 62, 0.12);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  color: var(--ink-primary);
+  min-height: 100dvh;
+  background-color: #fbf4e9;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(251, 191, 36, 0.34) 0px, transparent 48%),
+    radial-gradient(at 92% 4%, rgba(45, 212, 191, 0.28) 0px, transparent 46%),
+    radial-gradient(at 100% 42%, rgba(244, 114, 182, 0.24) 0px, transparent 45%),
+    radial-gradient(at 12% 58%, rgba(251, 146, 60, 0.26) 0px, transparent 46%),
+    radial-gradient(at 52% 96%, rgba(167, 139, 250, 0.22) 0px, transparent 48%),
+    radial-gradient(at 95% 92%, rgba(52, 211, 153, 0.24) 0px, transparent 46%);
+  background-attachment: fixed;
+}
+
+/* Subtle decorative spice-dot texture layer */
+.mesh-texture {
+  position: relative;
+}
+
+.mesh-texture::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(rgba(15, 61, 62, 0.045) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.hero-heading {
+  font-size: clamp(1.65rem, 1.15rem + 2vw, 3.25rem);
+  line-height: 1.08;
+}
+
+.glass-panel {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-soft);
+}
+
+.glass-panel-strong {
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-soft);
+}
+
+.brand-header-gradient {
+  background: linear-gradient(110deg, #0b3b3c 0%, #115e59 52%, #5b1d35 100%);
+}
+
+.brand-promo-gradient {
+  background: linear-gradient(90deg, #b45309 0%, #be123c 48%, #0f766e 100%);
+}
+
+.brand-cta-gradient {
+  background: linear-gradient(100deg, #881337 0%, #c2410c 52%, #d97706 100%);
+}
+
+.brand-footer-gradient {
+  background: linear-gradient(135deg, #092b2c 0%, #134e4a 55%, #3f1629 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.22s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.2s ease-out;
+}
+
+/* Native <dialog> modal & drawer styling + scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(9, 43, 44, 0.58);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.app-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-height: 92dvh;
+  overflow: visible;
+}
+
+dialog.app-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  max-width: 28rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+dialog.app-drawer::backdrop {
+  background: rgba(9, 43, 44, 0.52);
+  backdrop-filter: blur(3px);
+}
+
+dialog.app-modal:not([open]),
+dialog.app-drawer:not([open]) {
+  display: none;
+}
+
+dialog.app-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile bottom bar safe spacing */
+.mobile-bottom-nav {
+  padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+}
+
+.page-bottom-pad {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 1024px) {
+  .page-bottom-pad {
+    padding-bottom: 2rem;
+  }
+}
+
+/* Subtle custom focus ring */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
