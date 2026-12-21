@@ -255,6 +255,137 @@ function updateMobileNavActive(activeTab) {
 // =========================================================================
 // STOREFRONT DATA & RENDERING
 // =========================================================================
+const FALLBACK_PRODUCTS = [
+  {
+    id: 1,
+    name: 'Kashmiri Lal Mirch Powder',
+    hindi: 'कश्मीरी लाल मिर्च पाउडर',
+    category: 'Powdered',
+    price: 165,
+    mrp: 220,
+    pack: '250g',
+    rating: 4.8,
+    reviews: 1420,
+    stock: 34,
+    outOfStock: false,
+    assured: true,
+    img: '/images/mirch.jpg',
+    desc: 'Rich natural red color with mild, authentic Kashmiri heat. Stone-ground at low temperatures to preserve essential oils.'
+  },
+  {
+    id: 2,
+    name: 'Organic Salem Haldi Powder',
+    hindi: 'शुद्ध हल्दी पाउडर',
+    category: 'Powdered',
+    price: 129,
+    mrp: 175,
+    pack: '250g',
+    rating: 4.9,
+    reviews: 2180,
+    stock: 48,
+    outOfStock: false,
+    assured: true,
+    img: '/images/haldi.jpg',
+    desc: 'High-curcumin (5%+) farm-fresh turmeric powder with vibrant golden aroma and zero artificial color.'
+  },
+  {
+    id: 3,
+    name: 'Himalayan Pink Sendha Namak',
+    hindi: 'सेंधा नमक (पिंक सॉल्ट)',
+    category: 'Salt',
+    price: 89,
+    mrp: 120,
+    pack: '500g',
+    rating: 4.7,
+    reviews: 980,
+    stock: 60,
+    outOfStock: false,
+    assured: true,
+    img: '/images/namak.jpg',
+    desc: 'Unrefined mineral-rich Himalayan pink rock salt, ideal for daily cooking and fasting (vrat).'
+  },
+  {
+    id: 4,
+    name: 'Shahi Garam Masala Blend',
+    hindi: 'शाही गरम मसाला',
+    category: 'Blends',
+    price: 195,
+    mrp: 260,
+    pack: '200g',
+    rating: 4.9,
+    reviews: 1650,
+    stock: 18,
+    outOfStock: false,
+    assured: true,
+    img: '/images/garam.jpg',
+    desc: 'Royal blend of 14 slow-roasted whole spices including green cardamom, cloves, cinnamon, javitri, and black pepper.'
+  },
+  {
+    id: 5,
+    name: 'Fresh Roasted Dhaniya Powder',
+    hindi: 'धनिया पाउडर',
+    category: 'Powdered',
+    price: 110,
+    mrp: 150,
+    pack: '250g',
+    rating: 4.6,
+    reviews: 740,
+    stock: 22,
+    outOfStock: false,
+    assured: true,
+    img: '/images/dhaniya.jpg',
+    desc: 'Aromatic Kota coriander seeds freshly ground for rich curry thickness and authentic home-style flavor.'
+  },
+  {
+    id: 6,
+    name: 'Teekha Guntur Red Chilli Powder',
+    hindi: 'तीखी लाल मिर्च',
+    category: 'Powdered',
+    price: 145,
+    mrp: 190,
+    pack: '250g',
+    rating: 4.5,
+    reviews: 510,
+    stock: 0,
+    outOfStock: true,
+    assured: true,
+    img: '/images/mirch.jpg',
+    desc: 'Fiery Guntur chillies for spicy tadkas, pickles, and Rajasthani curries.'
+  },
+  {
+    id: 7,
+    name: 'Royal Khada Masala Pack (Whole)',
+    hindi: 'खड़े मसाले पैक',
+    category: 'Whole',
+    price: 249,
+    mrp: 340,
+    pack: '200g',
+    rating: 4.8,
+    reviews: 630,
+    stock: 12,
+    outOfStock: false,
+    assured: true,
+    img: '/images/garam.jpg',
+    desc: 'Hand-picked whole Elaichi, Dalchini, Laung, Tejpatta, and Chakra Phool for Biryani and Pulao.'
+  },
+  {
+    id: 8,
+    name: 'Complete Kitchen Masala Combo',
+    hindi: 'किचन मसाला कॉम्बो (4 Pack)',
+    category: 'Combos',
+    price: 499,
+    mrp: 699,
+    pack: '1kg Combo',
+    rating: 4.9,
+    reviews: 3120,
+    stock: 15,
+    outOfStock: false,
+    assured: true,
+    img: '/images/haldi.jpg',
+    desc: 'Value pack of Lal Mirch (250g) + Haldi (250g) + Dhaniya (250g) + Sendha Namak (250g).'
+  }
+];
+
 async function loadBootstrap() {
   try {
     const res = await fetch('/api/bootstrap');
@@ -262,11 +393,14 @@ async function loadBootstrap() {
     const data = await res.json();
     state.storeConfig = data.storeConfig || state.storeConfig;
     state.orderStages = data.orderStages || state.orderStages;
-    state.products = data.products || [];
+    state.products = Array.isArray(data.products) && data.products.length > 0 ? data.products : FALLBACK_PRODUCTS;
     state.wishlist = data.wishlist || [];
     state.orders = data.orders || [];
   } catch (_err) {
-    showToast('Unable to load spice catalog. Please refresh.', 'error');
+    // Graceful fallback if API is unreachable or hosted statically
+    state.products = FALLBACK_PRODUCTS;
+    state.wishlist = [1, 4];
+    state.orders = [];
   }
 }
 

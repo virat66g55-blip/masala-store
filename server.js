@@ -8,7 +8,13 @@ const PORT = process.env.PORT || 3000;
 
 const DATA_DIR = path.join(__dirname, 'data');
 const SEED_PATH = path.join(DATA_DIR, 'seed.json');
-const STORE_PATH = path.join(DATA_DIR, 'store.json');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const STORE_PATH = IS_SERVERLESS
+  ? path.join('/tmp', 'masala-store.json')
+  : path.join(DATA_DIR, 'store.json');
+
+const SEED_DATA = require('./data/seed.json');
+let memoryStore = null;
 
 const ORDER_STAGES = [
   'Order Placed',
@@ -21,18 +27,42 @@ const ORDER_STAGES = [
 // In-memory OTP store (demo flow with 5-minute expiry)
 const pendingOtps = new Map();
 
-function loadStore() {
-  if (!fs.existsSync(STORE_PATH)) {
-    fs.copyFileSync(SEED_PATH, STORE_PATH);
+function cloneSeed() {
+  try {
+    if (fs.existsSync(SEED_PATH)) {
+      return JSON.parse(fs.readFileSync(SEED_PATH, 'utf8'));
+    }
+  } catch (_err) {
+    // Fall back to bundled seed JSON
   }
-  const raw = fs.readFileSync(STORE_PATH, 'utf8');
-  return JSON.parse(raw);
+  return JSON.parse(JSON.stringify(SEED_DATA));
+}
+
+function loadStore() {
+  try {
+    if (fs.existsSync(STORE_PATH)) {
+      return JSON.parse(fs.readFileSync(STORE_PATH, 'utf8'));
+    }
+    const seed = cloneSeed();
+    saveStore(seed);
+    return seed;
+  } catch (_err) {
+    if (!memoryStore) memoryStore = cloneSeed();
+    return memoryStore;
+  }
 }
 
 function saveStore(store) {
-  const tmpPath = `${STORE_PATH}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf8');
-  fs.renameSync(tmpPath, STORE_PATH);
+  memoryStore = store;
+  try {
+    const dir = path.dirname(STORE_PATH);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const tmpPath = `${STORE_PATH}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf8');
+    fs.renameSync(tmpPath, STORE_PATH);
+  } catch (_err) {
+    // Read-only filesystem fallback: keep updated state in memory
+  }
 }
 
 function isProductOOS(product) {
@@ -376,6 +406,10 @@ app.use((_req, res) => {
   res.redirect('/');
 });
 
-app.listen(PORT, () => {
-  console.log(`masala.com storefront running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`masala.com storefront running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

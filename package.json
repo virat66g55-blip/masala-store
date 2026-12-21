@@ -4,6 +4,7 @@
   "description": "masala.com — Online Indian Spice Superstore (Customer Website)",
   "main": "server.js",
   "scripts": {
+    "build": "npm run build:css",
     "build:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
     "start": "node server.js",
     "dev": "node --watch server.js"
